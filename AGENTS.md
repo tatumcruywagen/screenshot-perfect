@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Use distinct TanStack content routes within a shared workspace shell; navigation and metadata remain page-specific.
+- Keep drafts and preferences in React session state only; the current frontend-only scope excludes persistence and server calls.
+- Compose chat from installed AI Elements primitives; never simulate successful AI output when no AI connection exists.
