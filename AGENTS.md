@@ -31,5 +31,6 @@ use the editor.
 
 ## Application architecture
 - Use distinct TanStack content routes within a shared workspace shell; navigation and metadata remain page-specific.
-- Keep drafts and preferences in React session state only; the current frontend-only scope excludes persistence and server calls.
-- Compose chat from installed AI Elements primitives; never simulate successful AI output when no AI connection exists.
+- Keep drafts and preferences in React session state only; no database or auth — keeps the beginner project simple.
+- All AI calls go through the POST /api/ai server route (src/lib/ai.server.ts) using @lovable.dev/ai-gateway streamResponse; it streams plain text so pages can show progress, errors arrive as a trailing \u0000ERROR: marker.
+- Compose chat from installed AI Elements primitives; never simulate AI output.
