@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Copy, RotateCcw, Wand2, FileText, CircleAlert } from "lucide-react";
+import { Copy, RotateCcw, Wand2, FileText, CircleAlert, Loader2 } from "lucide-react";
+import { streamAi } from "@/lib/ai-client";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -13,7 +14,25 @@ export function WritingTool({ kind }: { kind: "email" | "research" }) {
   const [tone, setTone] = useState(defaultTone);
   const [source, setSource] = useState("Topic");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const email = kind === "email";
+  async function generate() {
+    setError("");
+    setLoading(true);
+    setOutput("");
+    try {
+      await streamAi(
+        email
+          ? { kind: "email", brief: input, tone }
+          : { kind: "research", source: source as "Topic" | "Article text" | "URL", input },
+        setOutput,
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
   async function copy() {
     try {
       await navigator.clipboard.writeText(output);
@@ -107,15 +126,11 @@ export function WritingTool({ kind }: { kind: "email" | "research" }) {
           )}
           <Button
             className="mt-7 w-full"
-            disabled={!input.trim()}
-            onClick={() =>
-              setError(
-                "Live AI is not connected. This frontend-only version cannot generate responses. Your brief has been kept.",
-              )
-            }
+            disabled={!input.trim() || loading}
+            onClick={generate}
           >
-            <Wand2 />
-            {email ? "Generate email" : "Generate summary"}
+            {loading ? <Loader2 className="animate-spin" /> : <Wand2 />}
+            {loading ? "Generating…" : email ? "Generate email" : "Generate summary"}
           </Button>
           {error && (
             <p
@@ -127,7 +142,7 @@ export function WritingTool({ kind }: { kind: "email" | "research" }) {
             </p>
           )}
           <p className="mt-4 text-[11px] text-muted-foreground">
-            Live AI connection pending · Nothing is sent or saved.
+            Powered by Lovable AI · Nothing is saved.
           </p>
         </section>
         <section className="editor-panel">
@@ -159,6 +174,7 @@ export function WritingTool({ kind }: { kind: "email" | "research" }) {
                 : "Your summary, key insights, and recommendations will appear here. You can also write your own notes."
             }
             value={output}
+            aria-busy={loading}
             onChange={(e) => setOutput(e.target.value)}
           />
           <div className="mt-4 flex items-center gap-2 text-[11px] text-muted-foreground">
