@@ -1,6 +1,9 @@
 
 # AI Productivity Hub
 
+## Author
+Tatum Cruywagen
+
 An AI-powered workplace productivity application designed to help users complete everyday tasks more efficiently using artificial intelligence.
 
 This project was built with [Lovable](https://lovable.dev/).
@@ -58,7 +61,7 @@ Install Node.js using [nvm](https://github.com/nvm-sh/nvm#installing-and-updatin
 git clone https://github.com/tatumcruywagen/screenshot-perfect.git
 
 # Navigate into the project folder
-cd ai-productivity-hub
+cd screenshot-perfect
 
 # Install dependencies
 npm install
