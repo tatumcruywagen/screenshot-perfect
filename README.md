@@ -1,4 +1,4 @@
-# Screenshot Perfect
+# ai-productivity-hub
 
 Implement exactly the screenshot and nothing else
 
